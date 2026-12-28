@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -115,7 +114,7 @@ label{
   margin-top:15px;
   color:var(--green);
 }
-input,textarea,select{
+input,textarea{
   width:100%;
   padding:13px;
   border:1px solid #d8c49b;
@@ -129,24 +128,13 @@ textarea{
   height:110px;
   resize:vertical;
 }
-.amounts{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:9px;
-  margin-top:12px;
-}
-.amount{
-  border:1px solid var(--gold);
-  background:#f7edda;
-  padding:12px 4px;
-  border-radius:12px;
-  cursor:pointer;
-  font:700 15px 'Cairo';
+.amount-note{
+  background:#f4ead5;
+  padding:12px;
+  border-radius:10px;
   color:var(--green);
-}
-.amount.active{
-  background:var(--green);
-  color:white;
+  margin-top:10px;
+  font-size:14px;
 }
 .result{
   display:none;
@@ -196,7 +184,7 @@ footer{
   <h2 class="section-title">عيديتك لأم نهار 💌</h2>
 
   <p class="description">
-    اختار عيديتك واكتب كلمة حلوة
+    اختار قيمة عيديتك بنفسك واكتب كلمة حلوة
     وخلي لك ذكرى جميلة بدار أم نهار
   </p>
 
@@ -211,17 +199,16 @@ footer{
 
     <label>قيمة العيدية بالدينار الأردني</label>
 
-    <div class="amounts">
-      <button class="amount" onclick="chooseAmount(1,this)">1 دينار</button>
-      <button class="amount" onclick="chooseAmount(5,this)">5 دنانير</button>
-      <button class="amount" onclick="chooseAmount(10,this)">10 دنانير</button>
-    </div>
-
     <input id="customAmount"
            type="number"
-           min="0.01"
-           step="0.01"
-           placeholder="أو اكتبي مبلغاً آخر">
+           min="10"
+           step="1"
+           placeholder="أدخل المبلغ (10 دنانير أو أكثر)">
+
+    <div class="amount-note">
+      🌷 أقل قيمة للعيدية 10 دنانير أردنية
+      والمبلغ حسب اختيارك
+    </div>
 
     <label>كلمتك لأم نهار ❤️</label>
     <textarea id="message"
@@ -237,8 +224,10 @@ footer{
       <p id="giftName"></p>
       <h2 id="giftAmount"></h2>
       <p id="giftMessage"></p>
+      <p>من أهل الخير والمحبة إلى أم نهار 🤎</p>
+
       <button class="btn" onclick="sendGift()">
-        أرسل العيدية عبر واتساب
+        أرسل العيدية عبر واتساب 🌙
       </button>
     </div>
 
@@ -250,42 +239,39 @@ footer{
   <br>
   من تراث معان وأصالة أهلها ❤️
   <br>
-  كل عام وأنتم بخير
+  كل عام وأنتم بخير 🌙
 </footer>
 
 <script>
-let selectedAmount = 0;
 
-function chooseAmount(amount,button){
-  selectedAmount = amount;
+function getGiftData(){
 
-  document.querySelectorAll('.amount')
-    .forEach(b=>b.classList.remove('active'));
+  const name=document.getElementById('sender').value.trim();
+  const message=document.getElementById('message').value.trim();
+  const amount=Number(document.getElementById('customAmount').value);
 
-  button.classList.add('active');
-  document.getElementById('customAmount').value='';
+  if(!name || !message || !Number.isFinite(amount) || amount<10){
+    alert('يرجى كتابة الاسم والعبارة واختيار عيدية لا تقل عن 10 دنانير 🌷');
+    return null;
+  }
+
+  return {name,message,amount};
 }
 
 function previewGift(){
 
-  const name=document.getElementById('sender').value.trim();
-  const message=document.getElementById('message').value.trim();
-  const custom=document.getElementById('customAmount').value;
+  const gift=getGiftData();
 
-  const amount=custom ? Number(custom) : selectedAmount;
-
-  if(!name || !message || !Number.isFinite(amount) || amount<=0){
-    alert('تأكدي من كتابة الاسم والعبارة والمبلغ 🌷');
-    return;
-  }
+  if(!gift) return;
 
   document.getElementById('giftName').textContent=
-    'من '+name+' إلى أم نهار';
+    'من '+gift.name+' إلى أم نهار';
 
   document.getElementById('giftAmount').textContent=
-    amount.toLocaleString('en-US')+' دينار أردني';
+    gift.amount.toLocaleString('en-US')+' دينار أردني';
 
-  document.getElementById('giftMessage').textContent=message;
+  document.getElementById('giftMessage').textContent=
+    gift.message;
 
   document.getElementById('result').style.display='block';
 
@@ -295,32 +281,33 @@ function previewGift(){
 
 function sendGift(){
 
-  const name=document.getElementById('sender').value.trim();
-  const message=document.getElementById('message').value.trim();
-  const custom=document.getElementById('customAmount').value;
-  const amount=custom ? Number(custom) : selectedAmount;
+  const gift=getGiftData();
 
-  // ضعي رقم واتساب أم نهار مع رمز الأردن 962
-  const phone='962 77121538 ';
+  if(!gift) return;
+
+  const phone='962777121538';
 
   const text=
-    '🌙 عيدية جديدة لدار أم نهار 🌙\n\n'+
-    'اسم المعايد: '+name+'\n'+
-    'قيمة العيدية: '+amount+' دينار أردني\n'+
-    'العبارة: '+message+'\n\n'+
-    'كل عام وأنتم بخير ❤️';
-
-  if(phone.includes('X')){
-    alert('أضيفي رقم واتساب أم نهار داخل الكود أولاً');
-    return;
-  }
+    '🌙✨ يا مرحبا بالعيد وأهله ✨🌙\n\n'+
+    'وصلت عيدية جديدة لدار أم نهار من شخص غالي ❤️\n\n'+
+    '🌷 اسم المعايد: '+gift.name+'\n'+
+    '🎁 عيدية العيد: '+gift.amount+' دينار أردني\n\n'+
+    '💌 رسالة المحبة:\n'+
+    '« '+gift.message+' »\n\n'+
+    'كل عام ودار أم نهار عامرة بالفرح والمحبة والناس الطيبة 🤎\n'+
+    'من معان الأصالة والكرم والجود 🇯🇴✨\n\n'+
+    'يا جعل أيامكم كلها أعياد وأفراح 🌙🌷';
 
   window.open(
     'https://wa.me/'+phone+'?text='+encodeURIComponent(text),
     '_blank'
   );
 }
+
 </script>
 
 </body>
 </html>
+
+
+ 
