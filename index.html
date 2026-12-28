@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6,308 +5,306 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>دار أم نهار | عيدية العيد</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --green:#173c32;
-  --red:#852f32;
-  --gold:#c9a45c;
-  --cream:#f8f0df;
-  --dark:#29251f;
+  --olive:#344b35;
+  --orange:#b95f32;
+  --copper:#b87350;
+  --gold:#c6a052;
+  --cream:#f4ecdc;
+  --dark:#253528;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
+
+* {box-sizing:border-box}
+
+body {
   margin:0;
+  font-family:'Cairo',sans-serif;
   background:var(--cream);
   color:var(--dark);
-  font-family:'Cairo',sans-serif;
 }
-header{
-  background:var(--green);
-  color:var(--gold);
-  padding:20px;
+
+header {
+  background:var(--olive);
+  color:var(--cream);
   text-align:center;
-  border-bottom:4px solid var(--gold);
+  padding:35px 15px 55px;
+  border-bottom:5px solid var(--gold);
+  position:relative;
 }
-header h2{
-  font:700 30px 'Amiri';
+
+.small-title {
+  color:#e0c58d;
+  font-size:13px;
+  letter-spacing:2px;
+}
+
+header h1 {
+  font-size:36px;
+  margin:12px 0 5px;
+}
+
+header p {
   margin:0;
+  color:#e9dfc9;
+  font-size:14px;
 }
-.hero{
-  background:linear-gradient(145deg,#173c32,#285b49);
-  color:white;
-  text-align:center;
-  padding:45px 18px;
-}
-.hero .welcome{
-  color:#e9cb8c;
-  font-size:16px;
-}
-.hero h1{
-  font:700 48px 'Amiri';
-  color:#f1d49a;
-  margin:12px 0;
-}
-.hero p{
-  line-height:2;
-  max-width:550px;
-  margin:auto;
-}
-.character{
-  width:min(85%,350px);
-  max-height:460px;
-  object-fit:contain;
-  display:block;
-  margin:25px auto 10px;
-  filter:drop-shadow(0 10px 15px #0004);
-}
-.btn{
-  display:inline-block;
-  border:0;
-  background:var(--red);
-  color:white;
-  padding:13px 25px;
-  border-radius:30px;
-  font:700 15px 'Cairo';
-  cursor:pointer;
-  text-decoration:none;
-  margin:8px;
-}
-section{
-  padding:40px 18px;
-  text-align:center;
-}
-h2.section-title{
-  font:700 34px 'Amiri';
-  color:var(--green);
-}
-.description{
-  line-height:2;
-  max-width:600px;
-  margin:auto;
-}
-.card{
-  max-width:520px;
-  margin:25px auto;
-  background:#fffaf0;
-  border:2px solid var(--gold);
-  border-radius:22px;
-  padding:25px;
-  box-shadow:0 8px 25px #503b1915;
-}
-.card h3{
-  font:700 28px 'Amiri';
-  color:var(--red);
-  margin-top:0;
-}
-.decoration{
+
+.decor {
   color:var(--gold);
-  font-size:24px;
-  letter-spacing:8px;
+  font-size:23px;
+  margin-top:17px;
 }
-label{
+
+.container {
+  max-width:650px;
+  margin:-25px auto 40px;
+  padding:0 17px;
+  position:relative;
+}
+
+.card {
+  background:#fffaf0;
+  border:1px solid #dfc99d;
+  border-radius:20px;
+  padding:25px 20px;
+  box-shadow:0 8px 25px #344b3514;
+  text-align:center;
+}
+
+.card h2 {
+  color:var(--olive);
+  font-size:23px;
+  margin:0 0 8px;
+}
+
+.intro {
+  color:#786d5c;
+  font-size:14px;
+  line-height:2;
+}
+
+.line {
+  width:65px;
+  height:3px;
+  background:var(--gold);
+  margin:18px auto;
+  border-radius:10px;
+}
+
+.joke {
+  background:#f4e7d8;
+  border-right:4px solid var(--orange);
+  padding:13px;
+  border-radius:10px;
+  font-size:13px;
+  color:#784b35;
+  margin:20px 0;
+}
+
+label {
   display:block;
   text-align:right;
   font-weight:700;
-  margin-top:15px;
-  color:var(--green);
+  color:var(--olive);
+  margin:18px 0 8px;
 }
-input,textarea{
+
+input,textarea {
   width:100%;
   padding:13px;
-  border:1px solid #d8c49b;
-  border-radius:10px;
-  background:white;
-  font:15px 'Cairo';
-  margin-top:7px;
-  outline-color:var(--gold);
+  border:1px solid #d9c7a4;
+  border-radius:11px;
+  background:#fffdf8;
+  font-family:inherit;
+  font-size:15px;
+  outline:none;
 }
-textarea{
-  height:110px;
-  resize:vertical;
+
+input:focus,textarea:focus {
+  border-color:var(--orange);
 }
-.amount-note{
-  background:#f4ead5;
-  padding:12px;
-  border-radius:10px;
-  color:var(--green);
-  margin-top:10px;
-  font-size:14px;
+
+.hint {
+  font-size:12px;
+  color:#927b5c;
+  text-align:right;
+  margin-top:6px;
 }
-.result{
-  display:none;
-  background:#f4ead5;
-  border:2px dashed var(--gold);
-  padding:20px;
-  border-radius:15px;
+
+button {
+  border:0;
+  padding:13px 20px;
+  border-radius:11px;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.main-btn {
+  background:var(--olive);
+  color:white;
+  width:100%;
   margin-top:20px;
+}
+
+.main-btn:hover {
+  background:var(--orange);
+}
+
+.result {
+  display:none;
+  background:#f0ead9;
+  padding:18px;
+  border-radius:13px;
+  margin-top:20px;
+  border:1px dashed var(--gold);
+}
+
+.result h3 {
+  color:var(--olive);
+}
+
+.result p {
   line-height:2;
 }
-footer{
-  background:var(--green);
-  color:#f1d49a;
-  text-align:center;
-  padding:25px;
-  font:22px 'Amiri';
+
+.copy-btn {
+  background:var(--orange);
+  color:white;
+  width:100%;
 }
+
+footer {
+  text-align:center;
+  padding:25px 15px;
+  background:var(--olive);
+  color:#e8d8b8;
+  font-size:13px;
+  line-height:2;
+}
+
+footer span {
+  color:var(--gold);
+}
+
 </style>
 </head>
 
 <body>
 
 <header>
-  <h2>✦ دار أم نهار ✦</h2>
+  <div class="small-title">عيدكم مبارك • كل عام وأنتم بخير</div>
+  <h1>دار أم نهار</h1>
+  <p>للعيد حكاية... وللعيدية حكاية ثانية</p>
+  <div class="decor">✦ ❈ ✦</div>
 </header>
 
-<div class="hero">
-  <div class="welcome">يا مرحبا بالعيد وأهله 🇯🇴</div>
-  <h1>عيدية أم نهار</h1>
+<main class="container">
 
-  <p>
-    من القلب للقلب ومن دارنا لداركم
-    كل عام وأنتم بألف خير
-    والعيد ما يحلى إلا بمعايدتكم ❤️
-  </p>
+  <section class="card">
 
-  <img class="character"
-       src="images/om-nahar.png"
-       alt="شخصية أم نهار بالزي المعاني">
+    <h2>أهلاً وسهلاً بكم بدار أم نهار 🌿</h2>
 
-  <a class="btn" href="#gift">قدّم عيديتك 🎁</a>
-</div>
+    <div class="line"></div>
 
-<section id="gift">
+    <p class="intro">
+      العيد فرحة ولمّة وأحلى ما فيه العيديات
+      <br>
+      وهون فتحنا باب الكرم على أصوله!
+    </p>
 
-  <div class="decoration">✦ ✧ ✦</div>
-  <h2 class="section-title">عيديتك لأم نهار 💌</h2>
-
-  <p class="description">
-    اختار قيمة عيديتك بنفسك واكتب كلمة حلوة
-    وخلي لك ذكرى جميلة بدار أم نهار
-  </p>
-
-  <div class="card">
-
-    <div class="decoration">❖ ❖ ❖</div>
-    <h3>كرت العيدية المعاني</h3>
-    <p>بكل المحبة، من أهلك وأحبابك</p>
-
-    <label>اسم المعايد</label>
-    <input id="sender" placeholder="اكتب اسمك هون">
-
-    <label>قيمة العيدية بالدينار الأردني</label>
-
-    <input id="customAmount"
-           type="number"
-           min="10"
-           step="1"
-           placeholder="أدخل المبلغ (10 دنانير أو أكثر)">
-
-    <div class="amount-note">
-      🌷 أقل قيمة للعيدية 10 دنانير أردنية
-      والمبلغ حسب اختيارك
+    <div class="joke">
+      تنويه من إدارة دار أم نهار 😂
+      <br>
+      العيدية تبدأ من 20 دينار فما فوق
+      والكرم عنوانك!
     </div>
 
-    <label>كلمتك لأم نهار ❤️</label>
-    <textarea id="message"
-      placeholder="كل عام وأنتِ بخير يا أم نهار..."></textarea>
+    <h2>🎁 جهّز عيديتك</h2>
 
-    <button class="btn" onclick="previewGift()">
-      جهّز كرت العيدية 🌷
+    <p class="intro">
+      اختار قيمة العيدية اللي بناسبك
+      وخلي للعيد فرحة ما بتنتسى
+    </p>
+
+    <label for="amount">قيمة العيدية بالدينار الأردني</label>
+    <input id="amount" type="number" min="20" placeholder="مثلاً 20، 50، 100">
+
+    <div class="hint">الحد الأدنى 20 دينار أردني ✨</div>
+
+    <label for="name">اسم المعايد الكريم</label>
+    <input id="name" type="text" placeholder="اكتب اسمك هون">
+
+    <label for="message">كلمة العيد</label>
+    <textarea id="message" rows="3" placeholder="كل عام وأنتم بألف خير..."></textarea>
+
+    <button class="main-btn" onclick="makeGift()">
+      جهّز المعايدة ✨
     </button>
 
     <div class="result" id="result">
-      <div class="decoration">✦ ✦ ✦</div>
-      <h3>عيدية من القلب ❤️</h3>
-      <p id="giftName"></p>
-      <h2 id="giftAmount"></h2>
-      <p id="giftMessage"></p>
-      <p>من أهل الخير والمحبة إلى أم نهار 🤎</p>
-
-      <button class="btn" onclick="sendGift()">
-        أرسل العيدية عبر واتساب 🌙
+      <h3>عيدية من القلب 🌷</h3>
+      <p id="preview"></p>
+      <button class="copy-btn" onclick="copyGift()">
+        نسخ المعايدة
       </button>
     </div>
 
-  </div>
-</section>
+  </section>
+
+</main>
 
 <footer>
-  دار أم نهار
+  <span>✦ دار أم نهار ✦</span>
   <br>
-  من تراث معان وأصالة أهلها ❤️
+  العيد أحلى بوجودكم
   <br>
-  كل عام وأنتم بخير 🌙
+  صنع بكل محبة ♡
 </footer>
 
 <script>
+function makeGift() {
+  const amount = Number(document.getElementById('amount').value);
+  const name = document.getElementById('name').value.trim();
+  const message = document.getElementById('message').value.trim();
 
-function getGiftData(){
-
-  const name=document.getElementById('sender').value.trim();
-  const message=document.getElementById('message').value.trim();
-  const amount=Number(document.getElementById('customAmount').value);
-
-  if(!name || !message || !Number.isFinite(amount) || amount<10){
-    alert('يرجى كتابة الاسم والعبارة واختيار عيدية لا تقل عن 10 دنانير 🌷');
-    return null;
+  if (!Number.isFinite(amount) || amount < 20) {
+    alert('العيدية تبدأ من 20 دينار يا أهل الكرم 😂');
+    return;
   }
 
-  return {name,message,amount};
+  if (!name) {
+    alert('اكتب اسم المعايد الكريم أولاً 🌿');
+    return;
+  }
+
+  const text =
+    '🎁 عيدية من دار أم نهار 🎁\n\n' +
+    'المعايد الكريم: ' + name + '\n' +
+    'قيمة العيدية: ' + amount + ' دينار أردني\n\n' +
+    (message || 'كل عام وأنتم بألف خير 🌷') +
+    '\n\nعيدكم مبارك!';
+
+  document.getElementById('preview').innerText = text;
+  document.getElementById('result').style.display = 'block';
 }
 
-function previewGift(){
+function copyGift() {
+  const text = document.getElementById('preview').innerText;
 
-  const gift=getGiftData();
-
-  if(!gift) return;
-
-  document.getElementById('giftName').textContent=
-    'من '+gift.name+' إلى أم نهار';
-
-  document.getElementById('giftAmount').textContent=
-    gift.amount.toLocaleString('en-US')+' دينار أردني';
-
-  document.getElementById('giftMessage').textContent=
-    gift.message;
-
-  document.getElementById('result').style.display='block';
-
-  document.getElementById('result')
-    .scrollIntoView({behavior:'smooth'});
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text)
+      .then(() => alert('تم نسخ المعايدة بنجاح 🌷'))
+      .catch(() => alert('تعذر النسخ، حاولي مرة ثانية'));
+  } else {
+    alert('المتصفح لا يدعم النسخ هنا');
+  }
 }
-
-function sendGift(){
-
-  const gift=getGiftData();
-
-  if(!gift) return;
-
-  const phone='962777121538';
-
-  const text=
-    '🌙✨ يا مرحبا بالعيد وأهله ✨🌙\n\n'+
-    'وصلت عيدية جديدة لدار أم نهار من شخص غالي ❤️\n\n'+
-    '🌷 اسم المعايد: '+gift.name+'\n'+
-    '🎁 عيدية العيد: '+gift.amount+' دينار أردني\n\n'+
-    '💌 رسالة المحبة:\n'+
-    '« '+gift.message+' »\n\n'+
-    'كل عام ودار أم نهار عامرة بالفرح والمحبة والناس الطيبة 🤎\n'+
-    'من معان الأصالة والكرم والجود 🇯🇴✨\n\n'+
-    'يا جعل أيامكم كلها أعياد وأفراح 🌙🌷';
-
-  window.open(
-    'https://wa.me/'+phone+'?text='+encodeURIComponent(text),
-    '_blank'
-  );
-}
-
 </script>
 
 </body>
 </html>
-
-
- 
