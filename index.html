@@ -1,150 +1,219 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#123c38">
-  <title>عيد أم نهار | يا هلا بالعيد وأهله</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--teal:#123c38;--teal2:#1b514a;--orange:#e96a24;--gold:#d7ad62;--cream:#f7efdf;--ink:#26332e}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--cream);color:var(--ink);font-family:"Cairo",sans-serif}
-    .topline{height:7px;background:linear-gradient(90deg,var(--orange),var(--gold),var(--teal))}
-    header{background:var(--teal);color:#fff;padding:17px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:3px solid var(--gold)}
-    .brand{font-family:"Amiri",serif;font-size:27px;font-weight:700;color:#f6dca9}
-    nav{display:flex;gap:18px;flex-wrap:wrap}
-    nav a{color:#f8edda;text-decoration:none;font-size:13px}
-    .hero{position:relative;overflow:hidden;min-height:610px;background:radial-gradient(circle at 18% 35%,#2b6559 0,#123c38 48%,#0b2927 100%);color:#fff;padding:50px 7% 30px;display:grid;grid-template-columns:1fr 1fr;align-items:center}
-    .hero:before,.hero:after{content:"";position:absolute;border:1px solid #d7ad6255;border-radius:50%;width:360px;height:360px;pointer-events:none}
-    .hero:before{top:-230px;right:-100px}.hero:after{bottom:-270px;left:-90px}
-    .intro{position:relative;z-index:2;max-width:590px}
-    .eyebrow{color:#f1c77f;font-size:14px;letter-spacing:1px}
-    h1{font-family:"Amiri",serif;font-size:clamp(46px,7vw,82px);line-height:1.1;margin:10px 0;color:#f8dfae}
-    .intro p{font-size:17px;line-height:2;color:#f6ecdc;max-width:510px}
-    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-    .btn{border:0;border-radius:999px;padding:13px 22px;font:700 14px "Cairo";cursor:pointer;text-decoration:none;display:inline-block}
-    .primary{background:var(--orange);color:white;box-shadow:0 8px 22px #0003}
-    .secondary{border:1px solid #e6c887;color:#f8dfae;background:transparent}
-    .hero-art{position:relative;z-index:1;text-align:center;align-self:end}
-    .hero-art img{width:min(100%,440px);max-height:590px;object-fit:contain;filter:drop-shadow(0 18px 28px #0006)}
-    .lantern{position:absolute;color:#e7c47f;font-size:34px;opacity:.8}
-    .l1{top:35px;right:7%}.l2{bottom:30px;left:8%}
-    .pattern{height:12px;background:repeating-linear-gradient(135deg,var(--orange) 0 8px,var(--gold) 8px 16px,var(--teal) 16px 24px)}
-    section{padding:65px 7%}
-    .section-title{text-align:center;font-family:"Amiri",serif;font-size:38px;color:var(--teal);margin:0 0 10px}
-    .sub{text-align:center;color:#746b5b;margin:0 auto 30px;max-width:620px;line-height:1.9}
-    .welcome-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1050px;margin:auto}
-    .tile{background:#fffaf1;border:1px solid #e4d3b4;border-radius:20px;padding:24px;text-align:center;box-shadow:0 8px 25px #3c2c1510}
-    .tile .symbol{font-size:34px}.tile h3{color:var(--teal);margin:10px 0 5px}.tile p{font-size:13px;line-height:1.8;color:#766d5e;margin:0}
-    .guestbook{background:#eadfc9}
-    .guest-card{max-width:720px;margin:auto;background:#fffaf1;border:1px solid #d8c39d;border-radius:24px;padding:28px;box-shadow:0 15px 35px #44331b12}
-    label{display:block;font-weight:700;margin:13px 0 7px;color:var(--teal)}
-    input,textarea{width:100%;padding:13px 15px;border:1px solid #d9c8a8;border-radius:12px;background:white;font:14px "Cairo";outline-color:var(--teal)}
-    textarea{min-height:110px;resize:vertical}
-    .guest-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
-    .note{font-size:12px;color:#776c5a;line-height:1.8;margin-top:15px}
-    .entries{margin-top:25px;display:grid;gap:12px}
-    .entry{background:#fff;border-right:4px solid var(--orange);border-radius:12px;padding:13px 16px}
-    .entry strong{color:var(--teal)}.entry p{margin:5px 0 0;line-height:1.8}
-    footer{background:#0e302d;color:#ead9b8;text-align:center;padding:28px 15px;font-family:"Amiri",serif;font-size:19px}
-    @media(max-width:760px){header{align-items:flex-start;flex-direction:column}.hero{grid-template-columns:1fr;min-height:auto;text-align:center;padding-top:45px}.intro{margin:auto}.intro p{margin:auto}.actions{justify-content:center}.hero-art img{width:min(88%,370px);max-height:470px}.welcome-grid{grid-template-columns:1fr}.section-title{font-size:32px}section{padding:48px 6%}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيد أم نهار 🌙</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green:#123d38;
+  --orange:#df692d;
+  --gold:#d8b36b;
+  --cream:#f8efdc;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--cream);color:#26352f;
+ font-family:'Cairo',sans-serif;
+}
+header{
+ background:var(--green);color:var(--gold);
+ text-align:center;padding:20px;
+ border-bottom:4px solid var(--gold);
+ font-family:'Amiri',serif;font-size:27px;
+}
+.hero{
+ background:linear-gradient(145deg,#123d38,#20564b);
+ color:white;text-align:center;padding:45px 20px 55px;
+}
+.hero .small{color:#f0cb85}
+h1{
+ font-family:'Amiri',serif;font-size:55px;
+ color:#f3d59c;margin:12px 0;
+}
+.hero p{line-height:2;font-size:16px}
+.character{
+ width:min(85%,330px);height:360px;
+ object-fit:contain;margin:15px auto 0;
+ filter:drop-shadow(0 10px 15px #0005);
+}
+.btn{
+ display:inline-block;background:var(--orange);
+ color:white;text-decoration:none;border:0;
+ padding:13px 24px;border-radius:30px;
+ font:700 15px 'Cairo';cursor:pointer;
+ margin:8px;
+}
+section{padding:45px 20px;text-align:center}
+h2{
+ font:700 35px 'Amiri',serif;color:var(--green);
+}
+.intro{
+ max-width:650px;margin:auto;line-height:2;
+}
+.cards{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:15px;max-width:850px;margin:25px auto;
+}
+.card{
+ background:#fffaf0;border:1px solid #dfc99e;
+ border-radius:18px;padding:23px;
+}
+.card .emoji{font-size:35px}
+.card h3{color:var(--green)}
+.book{
+ background:#eadfc9;
+}
+.form{
+ max-width:600px;margin:25px auto;
+ background:#fffaf0;padding:25px;
+ border-radius:20px;border:1px solid #d9c49a;
+}
+input,textarea{
+ width:100%;padding:13px;margin:8px 0 15px;
+ border:1px solid #d8c8a9;border-radius:10px;
+ font:15px 'Cairo';background:white;
+}
+textarea{height:110px}
+.entries{max-width:600px;margin:20px auto}
+.entry{
+ background:#fffaf0;padding:15px;margin:12px 0;
+ border-right:4px solid var(--orange);
+ border-radius:10px;text-align:right;
+}
+footer{
+ background:var(--green);color:#f3d59c;
+ padding:25px;text-align:center;
+ font-family:'Amiri',serif;font-size:21px;
+}
+</style>
 </head>
 <body>
-  <div class="topline"></div>
-  <header>
-    <div class="brand">✦ عيد أم نهار ✦</div>
-    <nav><a href="#home">الرئيسية</a><a href="#welcome">ضيافة أم نهار</a><a href="#guestbook">دفتر المعايدات</a></nav>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <span class="lantern l1">✧</span><span class="lantern l2">✧</span>
-      <div class="intro">
-        <div class="eyebrow">من دار أم نهار… دار الكرم والمحبة</div>
-        <h1>يا هلا بالعيد<br>وأهله 🌙</h1>
-        <p>نورتوا الدار يا أهلنا! تفضلوا، العيد ما يحلى إلا بجمعتكم وضحكتكم ومعايداتكم الحلوة.</p>
-        <div class="actions">
-          <a class="btn primary" href="#guestbook">عايدوا أم نهار ✨</a>
-          <a class="btn secondary" href="#welcome">لفّوا بالدار</a>
-        </div>
-      </div>
-      <div class="hero-art"><img src="images/om-nahar.png" alt="أم نهار بزيها التراثي الأردني"></div>
-    </section>
-    <div class="pattern"></div>
+<header>✦ دار أم نهار ✦</header>
 
-    <section id="welcome">
-      <h2 class="section-title">الدّار داركم يا غاليين</h2>
-      <p class="sub">أهلًا بكل وجه عزيز، وألف عيد وأنتم سالمين. اختاروا زاويتكم وخلّوا للعيد ذكرى حلوة.</p>
-      <div class="welcome-grid">
-        <article class="tile"><div class="symbol">☕</div><h3>قهوة أم نهار</h3><p>فنجان قهوة ومحبة، واللمة تحلى بوجودكم.</p></article>
-        <article class="tile"><div class="symbol">🍪</div><h3>حلو العيد</h3><p>معمول وضيافة، وكل عام وبيوتكم عامرة.</p></article>
-        <article class="tile"><div class="symbol">🌿</div><h3>لمة الأحباب</h3><p>أجمل ما في العيد ناسه وأحبابه.</p></article>
-      </div>
-    </section>
+<div class="hero">
+ <div class="small">يا مرحبا باللي لفانا 🌙</div>
+ <h1>عيد أم نهار</h1>
+ <p>
+  يا هلا بالعيد وأهله<br>
+  نورتوا الدار يا أغلى الناس<br>
+  العيد ما يحلى إلا بجمعتكم ❤️
+ </p>
 
-    <section class="guestbook" id="guestbook">
-      <h2 class="section-title">دفتر معايدات أم نهار</h2>
-      <p class="sub">اتركوا كلمة حلوة وخلّوا معايدتكم ذكرى من العيد.</p>
-      <div class="guest-card">
-        <form id="greetingForm">
-          <label for="visitor">اسمك</label>
-          <input id="visitor" maxlength="40" placeholder="مين اللي شرّفنا؟" required>
-          <label for="message">معايدتك لأم نهار</label>
-          <textarea id="message" maxlength="300" placeholder="كل عام وأنتِ بألف خير يا أم نهار..." required></textarea>
-          <div class="guest-actions">
-            <button class="btn primary" type="submit">أضيفي المعايدة للدفتر</button>
-            <button class="btn secondary" type="button" id="shareBtn">ابعث المعايدة عبر واتساب</button>
-          </div>
-        </form>
-        <p class="note">ملاحظة: النسخة الحالية تحفظ المعايدات على نفس الجهاز والمتصفح فقط. حتى تظهر معايدات كل أفراد العائلة للجميع، سنربط الدفتر بقاعدة بيانات في الخطوة التالية.</p>
-        <div class="entries" id="entries"></div>
-      </div>
-    </section>
-  </main>
-  <footer>من دار أم نهار… كل عام وأنتم بخير ❤️<br><small>صُنع بمحبة وبنكهة أردنية أصيلة</small></footer>
+ <img class="character"
+ src="images/om-nahar.jpg"
+ alt="أم نهار">
 
-  <script>
-    const form = document.getElementById('greetingForm');
-    const entries = document.getElementById('entries');
-    const nameInput = document.getElementById('visitor');
-    const messageInput = document.getElementById('message');
-    let greetings = JSON.parse(localStorage.getItem('omNaharGreetings') || '[]');
+ <br>
+ <a class="btn" href="#greetings">عيدوا على أم نهار</a>
+</div>
 
-    function render(){
-      entries.innerHTML = '';
-      greetings.slice().reverse().forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'entry';
-        const name = document.createElement('strong');
-        name.textContent = item.name;
-        const msg = document.createElement('p');
-        msg.textContent = item.message;
-        card.append(name, msg);
-        entries.appendChild(card);
-      });
-    }
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      const name = nameInput.value.trim(), message = messageInput.value.trim();
-      if(!name || !message) return;
-      greetings.push({name, message});
-      localStorage.setItem('omNaharGreetings', JSON.stringify(greetings));
-      render();
-      form.reset();
-      alert('وصلت معايدتك لدفتر أم نهار على هذا الجهاز ❤️');
-    });
-    document.getElementById('shareBtn').addEventListener('click', () => {
-      const name = nameInput.value.trim(), message = messageInput.value.trim();
-      if(!name || !message){ alert('اكتبي اسمك ومعايدتك أولاً'); return; }
-      const text = `معايدة من ${name} إلى أم نهار 🌙%0A${message}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
-    });
-    render();
-  </script>
+<section>
+ <h2>تفضلوا على الدار ☕</h2>
+ <p class="intro">
+  القهوة جاهزة والمعمول حاضر والفرحة بوجودكم
+  من دار أم نهار بنقولكم كل عام وأنتم بألف خير
+ </p>
+
+ <div class="cards">
+  <div class="card">
+   <div class="emoji">☕</div>
+   <h3>قهوة العيد</h3>
+   <p>فنجان قهوة وعلوم طيبة</p>
+  </div>
+  <div class="card">
+   <div class="emoji">🍪</div>
+   <h3>معمول العيد</h3>
+   <p>حلا العيد بلمة الأحباب</p>
+  </div>
+  <div class="card">
+   <div class="emoji">🌷</div>
+   <h3>لمة العيلة</h3>
+   <p>الله يديم المحبة والجمعة</p>
+  </div>
+ </div>
+</section>
+
+<section class="book" id="greetings">
+ <h2>دفتر معايدات أم نهار 💌</h2>
+ <p>اتركوا كلمة حلوة وخلوها ذكرى للعيد</p>
+
+ <div class="form">
+  <label>اسمك</label>
+  <input id="name" placeholder="مين اللي عايدنا؟">
+
+  <label>معايدتك</label>
+  <textarea id="message" placeholder="كل عام وأنتِ بخير يا أم نهار..."></textarea>
+
+  <button class="btn" onclick="addGreeting()">
+   أضيفوا معايدتي ❤️
+  </button>
+
+  <button class="btn" onclick="sendWhatsApp()">
+   إرسال عبر واتساب
+  </button>
+ </div>
+
+ <div class="entries" id="entries"></div>
+</section>
+
+<footer>
+ من دار أم نهار، عيدكم مبارك ❤️
+ <br>كل عام وأنتم بخير
+</footer>
+
+<script>
+function addGreeting(){
+ const name=document.getElementById('name').value.trim();
+ const message=document.getElementById('message').value.trim();
+
+ if(!name || !message){
+  alert('اكتبوا الاسم والمعايدة أولاً 🌷');
+  return;
+ }
+
+ let list=JSON.parse(localStorage.getItem('eidGreetings')||'[]');
+ list.push({name,message});
+ localStorage.setItem('eidGreetings',JSON.stringify(list));
+
+ document.getElementById('name').value='';
+ document.getElementById('message').value='';
+ showGreetings();
+ alert('وصلت معايدتك ❤️');
+}
+
+function showGreetings(){
+ const list=JSON.parse(localStorage.getItem('eidGreetings')||'[]');
+ const area=document.getElementById('entries');
+ area.innerHTML='';
+ list.slice().reverse().forEach(item=>{
+  const div=document.createElement('div');
+  div.className='entry';
+  const title=document.createElement('strong');
+  title.textContent='🌷 '+item.name;
+  const msg=document.createElement('p');
+  msg.textContent=item.message;
+  div.append(title,msg);
+  area.appendChild(div);
+ });
+}
+
+function sendWhatsApp(){
+ const name=document.getElementById('name').value.trim();
+ const message=document.getElementById('message').value.trim();
+ if(!name || !message){
+  alert('اكتبوا الاسم والمعايدة أولاً');
+  return;
+ }
+ const text=`معايدة من ${name} إلى أم نهار 🌙\n${message}`;
+ window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+}
+showGreetings();
+</script>
+
 </body>
 </html>
+
